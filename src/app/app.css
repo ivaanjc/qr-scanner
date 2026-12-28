@@ -1,36 +1,270 @@
 :host {
   display: block;
-  max-width: 600px;
-  margin: 40px auto;
-  padding: 20px;
-  font-family: Arial, sans-serif;
+  min-height: 100vh;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #263238;
 }
 
-h1 {
-  color: #1976d2;
+* {
+  box-sizing: border-box;
 }
 
-button {
-  padding: 12px 20px;
-  margin: 10px 10px 10px 0;
-  border: none;
-  border-radius: 6px;
-  background: #1976d2;
-  color: white;
-  cursor: pointer;
+.app-container {
+  min-height: 100vh;
+  background: #f6f7f9;
 }
 
-button:disabled {
+.header {
+  background: white;
+  border-bottom: 1px solid #e9edf1;
+  padding: 18px 24px;
+}
+
+.header-content {
+  max-width: 900px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  width: 200px;
+  height: auto;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.header-badge {
+  background: #fff2df;
+  color: #e78320;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.main {
+  max-width: 720px;
+  margin: auto;
+  padding: 42px 20px;
+}
+
+.intro {
+  margin-bottom: 28px;
+}
+
+.eyebrow {
+  color: #f28c28;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+}
+
+.intro h1 {
+  font-size: 30px;
+  margin: 12px 0;
+  color: #263238;
+}
+
+.intro p {
+  color: #697586;
+  line-height: 1.6;
+}
+
+.scanner-card {
+  background: white;
+  border-radius: 18px;
+  padding: 28px;
+  box-shadow: 0 8px 35px rgba(0, 0, 0, 0.045);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.card-header h2 {
+  margin: 0 0 8px;
+  font-size: 21px;
+}
+
+.card-header p {
+  margin: 0;
+  color: #87909b;
+  font-size: 14px;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 12px;
+  border-radius: 30px;
+  background: #f1f3f5;
+  color: #777;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.status.active {
+  background: #e6f7ed;
+  color: #16834a;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
   background: #999;
-  cursor: not-allowed;
+  border-radius: 50%;
+}
+
+.status.active .status-dot {
+  background: #18a558;
+}
+
+.scanner-container {
+  position: relative;
+  background: #202a35;
+  border-radius: 14px;
+  overflow: hidden;
+  min-height: 250px;
 }
 
 #reader {
   width: 100%;
-  max-width: 400px;
-  margin-top: 20px;
 }
 
-h2 {
-  margin-top: 25px;
+.scanner-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #aeb8c4;
+  pointer-events: none;
+}
+
+.qr-icon {
+  font-size: 70px;
+  line-height: 1;
+}
+
+.scanner-placeholder p {
+  font-size: 14px;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.btn {
+  flex: 1;
+  border: none;
+  border-radius: 10px;
+  padding: 15px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.btn-primary {
+  background: linear-gradient(110deg, #ffad29, #f47b25);
+  color: white;
+}
+
+.btn-secondary {
+  background: #f0f2f5;
+  color: #384452;
+}
+
+.btn:hover:not(:disabled) {
+  opacity: 0.85;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.error-message {
+  margin-top: 18px;
+  padding: 12px;
+  border-radius: 8px;
+  background: #fff0f0;
+  color: #c62828;
+  font-size: 13px;
+}
+
+.result-card {
+  margin-top: 26px;
+  background: #fff8ee;
+  border: 1px solid #ffebce;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.result-label {
+  font-size: 11px;
+  color: #d68122;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.result-text {
+  color: #263238;
+  font-size: 17px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.result-empty {
+  color: #a1a8b0;
+  font-size: 14px;
+}
+
+footer {
+  text-align: center;
+  margin-top: 36px;
+  color: #929ba6;
+  font-size: 12px;
+}
+
+footer span {
+  display: block;
+  margin-top: 6px;
+}
+
+@media (max-width: 600px) {
+  .main {
+    padding: 28px 15px;
+  }
+
+  .intro h1 {
+    font-size: 25px;
+  }
+
+  .scanner-card {
+    padding: 18px;
+  }
+
+  .card-header {
+    flex-direction: column;
+  }
+
+  .actions {
+    flex-direction: column;
+  }
+
+  .logo {
+    width: 125px;
+  }
 }

@@ -1,25 +1,103 @@
-<h1>Prueba de lectura QR</h1>
+<div class="app-container">
 
-<p>Prototipo Angular para validar la lectura de códigos QR.</p>
+  <header class="header">
+    <div class="header-content">
+      <img
+        src="/babel-logo.png"
+        alt="Babel"
+        class="logo"
+      />
 
-<button
-  type="button"
-  (click)="iniciarCamara()"
-  [disabled]="escaneando">
-  Iniciar cámara
-</button>
+      <span class="header-badge">QA LAB</span>
+    </div>
+  </header>
 
-<button
-  type="button"
-  (click)="detenerCamara()"
-  [disabled]="!escaneando">
-  Detener cámara
-</button>
+  <main class="main">
 
-<div id="reader"></div>
+    <div class="intro">
+      <span class="eyebrow">PRUEBA DE CONCEPTO</span>
 
-<h2>Resultado:</h2>
+      <h1>Lector de códigos QR</h1>
 
-<p>{{ resultado || 'Esperando lectura...' }}</p>
+      <p>
+        Validación de lectura QR desde dispositivos móviles
+        y navegadores web.
+      </p>
+    </div>
 
-<p style="color: red;">{{ mensaje }}</p>
+    <section class="scanner-card">
+
+      <div class="card-header">
+        <div>
+          <h2>Escáner QR</h2>
+          <p>Apunta la cámara hacia un código QR.</p>
+        </div>
+
+        <span
+          class="status"
+          [class.active]="escaneando"
+        >
+          <span class="status-dot"></span>
+          {{ escaneando ? 'Activo' : 'Detenido' }}
+        </span>
+      </div>
+
+      <div class="scanner-container">
+        <div id="reader"></div>
+
+        @if (!escaneando) {
+          <div class="scanner-placeholder">
+            <div class="qr-icon">▣</div>
+            <p>Cámara desactivada</p>
+          </div>
+        }
+      </div>
+
+      <div class="actions">
+
+        <button
+          class="btn btn-primary"
+          (click)="iniciarCamara()"
+          [disabled]="escaneando"
+        >
+          Iniciar cámara
+        </button>
+
+        <button
+          class="btn btn-secondary"
+          (click)="detenerCamara()"
+          [disabled]="!escaneando"
+        >
+          Detener cámara
+        </button>
+
+      </div>
+
+      @if (mensaje) {
+        <div class="error-message" role="alert">
+          {{ mensaje }}
+        </div>
+      }
+
+      <div class="result-card">
+        <span class="result-label">RESULTADO DE LA LECTURA</span>
+
+        @if (resultado) {
+          <p class="result-text">{{ resultado }}</p>
+        } @else {
+          <p class="result-empty">
+            Esperando lectura de un código QR...
+          </p>
+        }
+      </div>
+
+    </section>
+
+    <footer>
+      <p>BABEL · Laboratorio de pruebas QA</p>
+      <span>Angular · QR Scanner PoC</span>
+    </footer>
+
+  </main>
+
+</div>

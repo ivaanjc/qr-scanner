@@ -25,9 +25,7 @@
                 "input": "public"
               }
             ],
-            "styles": [
-              "src/styles.css"
-            ],
+            "styles": ["src/styles.css"],
             "server": "src/main.server.ts",
             "outputMode": "server",
             "security": {
@@ -61,25 +59,26 @@
           },
           "defaultConfiguration": "production"
         },
-"serve": {
-  "builder": "@angular/build:dev-server",
-  "options": {
-    "allowedHosts": [
-      "192.168.1.134"
-    ]
-  },
-  "configurations": {
-    "production": {
-      "buildTarget": "qr-scanner-poc:build:production"
-    },
-    "development": {
-      "buildTarget": "qr-scanner-poc:build:development"
-    }
-  },
-  "defaultConfiguration": "development"
-},
+        "serve": {
+          "builder": "@angular/build:dev-server",
+          "options": {
+            "allowedHosts": ["192.168.1.134"]
+          },
+          "configurations": {
+            "production": {
+              "buildTarget": "qr-scanner-poc:build:production"
+            },
+            "development": {
+              "buildTarget": "qr-scanner-poc:build:development"
+            }
+          },
+          "defaultConfiguration": "development"
+        },
         "test": {
           "builder": "@angular/build:unit-test"
+        },
+        "deploy": {
+          "builder": "angular-cli-ghpages:deploy"
         }
       }
     }
