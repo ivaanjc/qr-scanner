@@ -1,0 +1,36 @@
+:host {
+  display: block;
+  max-width: 600px;
+  margin: 40px auto;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+}
+
+h1 {
+  color: #1976d2;
+}
+
+button {
+  padding: 12px 20px;
+  margin: 10px 10px 10px 0;
+  border: none;
+  border-radius: 6px;
+  background: #1976d2;
+  color: white;
+  cursor: pointer;
+}
+
+button:disabled {
+  background: #999;
+  cursor: not-allowed;
+}
+
+#reader {
+  width: 100%;
+  max-width: 400px;
+  margin-top: 20px;
+}
+
+h2 {
+  margin-top: 25px;
+}

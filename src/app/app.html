@@ -1,0 +1,25 @@
+<h1>Prueba de lectura QR</h1>
+
+<p>Prototipo Angular para validar la lectura de códigos QR.</p>
+
+<button
+  type="button"
+  (click)="iniciarCamara()"
+  [disabled]="escaneando">
+  Iniciar cámara
+</button>
+
+<button
+  type="button"
+  (click)="detenerCamara()"
+  [disabled]="!escaneando">
+  Detener cámara
+</button>
+
+<div id="reader"></div>
+
+<h2>Resultado:</h2>
+
+<p>{{ resultado || 'Esperando lectura...' }}</p>
+
+<p style="color: red;">{{ mensaje }}</p>
